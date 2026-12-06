@@ -126,6 +126,11 @@
       <PackagePath>\</PackagePath>
     </Content>
 
+    <Content Include="..\SECURITY-ALERT.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </Content>
+
     <Content Include="README.md">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
