@@ -19,6 +19,26 @@ namespace CasCoreLib
 
 
         /// <summary>
+        ///  A random key of the right length for `mode`, from the OS random number
+        ///  generator.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aead_generate_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AeadResult aead_generate_key(uint mode);
+
+        /// <summary>
+        ///  Encrypts `plaintext` under `key` with `mode` and a random nonce, binding
+        ///  `aad` (empty for none). Returns `nonce || ciphertext || tag`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aead_seal", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AeadResult aead_seal(uint mode, byte* key, nuint key_length, byte* plaintext, nuint plaintext_length, byte* aad, nuint aad_length);
+
+        /// <summary>
+        ///  Decrypts a blob from `aead_seal` with the same `mode`, key and `aad`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aead_open", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AeadResult aead_open(uint mode, byte* key, nuint key_length, byte* @sealed, nuint sealed_length, byte* aad, nuint aad_length);
+
+        /// <summary>
         ///  Derives an AES-256-GCM key from an X25519 shared secret and both parties'
         ///  public keys (HKDF-SHA256, bound to the cipher and to both public keys).
         ///  The public keys can be passed in either order, so both peers get the same
@@ -211,6 +231,56 @@ namespace CasCoreLib
         [DllImport(__DllName, EntryPoint = "aes_256_gcm_siv_decrypt_bytes_with_aad", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern AesGcmSivDecryptResult aes_256_gcm_siv_decrypt_bytes_with_aad(byte* nonce_key, nuint nonce_key_length, byte* key, nuint key_length, byte* to_decrypt, nuint to_decrypt_length, byte* aad, nuint aad_length);
 
+        /// <summary>
+        ///  Wraps `key_to_wrap` with AES-128-KW under a 16-byte KEK.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_128_kw_wrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_128_kw_wrap(byte* kek, nuint kek_length, byte* key_to_wrap, nuint key_to_wrap_length);
+
+        /// <summary>
+        ///  Unwraps an AES-128-KW wrapped key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_128_kw_unwrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_128_kw_unwrap(byte* kek, nuint kek_length, byte* wrapped_key, nuint wrapped_key_length);
+
+        /// <summary>
+        ///  Wraps `key_to_wrap` (any length from 1 byte) with AES-128-KWP under a
+        ///  16-byte KEK.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_128_kwp_wrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_128_kwp_wrap(byte* kek, nuint kek_length, byte* key_to_wrap, nuint key_to_wrap_length);
+
+        /// <summary>
+        ///  Unwraps an AES-128-KWP wrapped key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_128_kwp_unwrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_128_kwp_unwrap(byte* kek, nuint kek_length, byte* wrapped_key, nuint wrapped_key_length);
+
+        /// <summary>
+        ///  Wraps `key_to_wrap` with AES-256-KW under a 32-byte KEK.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_256_kw_wrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_256_kw_wrap(byte* kek, nuint kek_length, byte* key_to_wrap, nuint key_to_wrap_length);
+
+        /// <summary>
+        ///  Unwraps an AES-256-KW wrapped key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_256_kw_unwrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_256_kw_unwrap(byte* kek, nuint kek_length, byte* wrapped_key, nuint wrapped_key_length);
+
+        /// <summary>
+        ///  Wraps `key_to_wrap` (any length from 1 byte) with AES-256-KWP under a
+        ///  32-byte KEK.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_256_kwp_wrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_256_kwp_wrap(byte* kek, nuint kek_length, byte* key_to_wrap, nuint key_to_wrap_length);
+
+        /// <summary>
+        ///  Unwraps an AES-256-KWP wrapped key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_256_kwp_unwrap", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern AesKeyWrapResult aes_256_kwp_unwrap(byte* kek, nuint kek_length, byte* wrapped_key, nuint wrapped_key_length);
+
         [DllImport(__DllName, EntryPoint = "ascon_128_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern Ascon128Key ascon_128_key();
 
@@ -326,6 +396,86 @@ namespace CasCoreLib
         [DllImport(__DllName, EntryPoint = "chacha20_poly1305_decrypt_with_aad", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern ChaCha20Poly1305DecryptResult chacha20_poly1305_decrypt_with_aad(byte* nonce_key, nuint nonce_key_length, byte* key, nuint key_length, byte* to_decrypt, nuint to_decrypt_length, byte* aad, nuint aad_length);
 
+        /// <summary>
+        ///  AES-128-CMAC: a 16-byte tag under a 16-byte key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_128_cmac_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CmacSignResult aes_128_cmac_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an AES-128-CMAC tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_128_cmac_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult aes_128_cmac_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* tag, nuint tag_length);
+
+        /// <summary>
+        ///  AES-256-CMAC: a 16-byte tag under a 32-byte key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_256_cmac_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CmacSignResult aes_256_cmac_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an AES-256-CMAC tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "aes_256_cmac_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult aes_256_cmac_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* tag, nuint tag_length);
+
+        /// <summary>
+        ///  ECDSA key pair for `curve` (an `EC_CURVE_*` constant). Free it with
+        ///  `free_ec_key_pair_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_generate_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern EcKeyPairResult ecdsa_generate_key_pair(uint curve);
+
+        /// <summary>
+        ///  ECDSA signature of `message` in IEEE P1363 form (`r || s`, fixed size), with
+        ///  the curve's hash. `private_key` is a NUL-terminated PEM.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern EcdsaSignatureResult ecdsa_sign(uint curve, byte* private_key, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  ECDSA signature of `message` in ASN.1 DER form.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_sign_der", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern EcdsaSignatureResult ecdsa_sign_der(uint curve, byte* private_key, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an IEEE P1363 ECDSA signature of `message`. `public_key` is a
+        ///  NUL-terminated SPKI PEM.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ecdsa_verify(uint curve, byte* public_key, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  Verifies a DER ECDSA signature of `message` (strict DER only).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_verify_der", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ecdsa_verify_der(uint curve, byte* public_key, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  ECDH key pair for `curve` (an `EC_CURVE_*` constant). Free it with
+        ///  `free_ec_key_pair_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdh_generate_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern EcKeyPairResult ecdh_generate_key_pair(uint curve);
+
+        /// <summary>
+        ///  ECDH shared secret between `my_private_key` (PKCS#8 PEM) and
+        ///  `peer_public_key` (SPKI PEM), both NUL-terminated. The peer's key is
+        ///  checked to be a valid point on the curve.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdh_diffie_hellman", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern EcdhSharedSecretResult ecdh_diffie_hellman(uint curve, byte* my_private_key, byte* peer_public_key);
+
+        /// <summary>
+        ///  Frees both strings of an [`EcKeyPairResult`] and nulls its fields, so a
+        ///  second call is harmless. A null `result` (or null fields, after an error)
+        ///  is ignored.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "free_ec_key_pair_result", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern void free_ec_key_pair_result(EcKeyPairResult* result);
+
         [DllImport(__DllName, EntryPoint = "get_ed25519_key_pair_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern Ed25519KeyPairBytesResult get_ed25519_key_pair_bytes();
 
@@ -376,11 +526,154 @@ namespace CasCoreLib
         [DllImport(__DllName, EntryPoint = "free_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern void free_bytes(byte* ptr);
 
+        /// <summary>
+        ///  HKDF-SHA-256 Extract: the 32-byte pseudorandom key for `ikm` and `salt`
+        ///  (empty for none).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha256_extract", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha256_extract(byte* salt, nuint salt_length, byte* ikm, nuint ikm_length);
+
+        /// <summary>
+        ///  HKDF-SHA-256 Expand: `output_length` bytes (1 to 8160) from a PRK of at
+        ///  least 32 bytes, bound to `info`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha256_expand", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha256_expand(byte* prk, nuint prk_length, byte* info, nuint info_length, nuint output_length);
+
+        /// <summary>
+        ///  HKDF-SHA-256 Extract then Expand: `output_length` bytes (1 to 8160) from
+        ///  `ikm`, `salt` (empty for none) and `info`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha256_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha256_derive(byte* salt, nuint salt_length, byte* ikm, nuint ikm_length, byte* info, nuint info_length, nuint output_length);
+
+        /// <summary>
+        ///  HKDF-SHA-512 Extract: the 64-byte pseudorandom key for `ikm` and `salt`
+        ///  (empty for none).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha512_extract", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha512_extract(byte* salt, nuint salt_length, byte* ikm, nuint ikm_length);
+
+        /// <summary>
+        ///  HKDF-SHA-512 Expand: `output_length` bytes (1 to 16320) from a PRK of at
+        ///  least 64 bytes, bound to `info`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha512_expand", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha512_expand(byte* prk, nuint prk_length, byte* info, nuint info_length, nuint output_length);
+
+        /// <summary>
+        ///  HKDF-SHA-512 Extract then Expand: `output_length` bytes (1 to 16320) from
+        ///  `ikm`, `salt` (empty for none) and `info`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha512_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha512_derive(byte* salt, nuint salt_length, byte* ikm, nuint ikm_length, byte* info, nuint info_length, nuint output_length);
+
+        /// <summary>
+        ///  HKDF-SHA-384 Extract: the 48-byte pseudorandom key for `ikm` and `salt`
+        ///  (empty for none).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha384_extract", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha384_extract(byte* salt, nuint salt_length, byte* ikm, nuint ikm_length);
+
+        /// <summary>
+        ///  HKDF-SHA-384 Expand: `output_length` bytes (1 to 12240) from a PRK of at
+        ///  least 48 bytes, bound to `info`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha384_expand", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha384_expand(byte* prk, nuint prk_length, byte* info, nuint info_length, nuint output_length);
+
+        /// <summary>
+        ///  HKDF-SHA-384 Extract then Expand: `output_length` bytes (1 to 12240) from
+        ///  `ikm`, `salt` (empty for none) and `info`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hkdf_sha384_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult hkdf_sha384_derive(byte* salt, nuint salt_length, byte* ikm, nuint ikm_length, byte* info, nuint info_length, nuint output_length);
+
+        /// <summary>
+        ///  ANSI X9.63 KDF with SHA-256: `output_length` bytes (1 to 8160) from a
+        ///  non-empty `shared_secret` (`Z`) and `shared_info` (empty for none).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "x963_kdf_sha256_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult x963_kdf_sha256_derive(byte* shared_secret, nuint shared_secret_length, byte* shared_info, nuint shared_info_length, nuint output_length);
+
+        /// <summary>
+        ///  ANSI X9.63 KDF with SHA-512: `output_length` bytes (1 to 16320) from a
+        ///  non-empty `shared_secret` (`Z`) and `shared_info` (empty for none).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "x963_kdf_sha512_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HkdfResult x963_kdf_sha512_derive(byte* shared_secret, nuint shared_secret_length, byte* shared_info, nuint shared_info_length, nuint output_length);
+
+        /// <summary>
+        ///  HMAC-SHA-256: a 32-byte tag.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "hmac_sign_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern HmacSignByteResult hmac_sign_bytes(byte* key, nuint key_length, byte* message, nuint message_length);
 
+        /// <summary>
+        ///  Verifies an HMAC-SHA-256 tag.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "hmac_verify_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern CasVerifyResult hmac_verify_bytes(byte* key, nuint key_length, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  HMAC-SHA-512: a 64-byte tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha512_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HmacSignByteResult hmac_sha512_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an HMAC-SHA-512 tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha512_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult hmac_sha512_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  HMAC-SHA-384: a 48-byte tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha384_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HmacSignByteResult hmac_sha384_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an HMAC-SHA-384 tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha384_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult hmac_sha384_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  HMAC-SHA3-256: a 32-byte tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha3_256_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HmacSignByteResult hmac_sha3_256_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an HMAC-SHA3-256 tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha3_256_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult hmac_sha3_256_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  HMAC-SHA3-384: a 48-byte tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha3_384_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HmacSignByteResult hmac_sha3_384_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an HMAC-SHA3-384 tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha3_384_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult hmac_sha3_384_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  HMAC-SHA3-512: a 64-byte tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha3_512_sign", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern HmacSignByteResult hmac_sha3_512_sign(byte* key, nuint key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an HMAC-SHA3-512 tag.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "hmac_sha3_512_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult hmac_sha3_512_verify(byte* key, nuint key_length, byte* message, nuint message_length, byte* signature, nuint signature_length);
 
         [DllImport(__DllName, EntryPoint = "hpke_generate_keypair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern HpkeKeyPair hpke_generate_keypair();
@@ -548,6 +841,68 @@ namespace CasCoreLib
         internal static extern CasVerifyResult bcrypt_verify(byte* pass, byte* hash);
 
         /// <summary>
+        ///  Derives a 32-byte key from `password` with a newly generated salt. Free
+        ///  the result with `free_pbkdf2_derivation_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_derivation", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivationResult pbkdf2_derivation(byte* password, nuint password_length, uint iterations);
+
+        /// <summary>
+        ///  Derives the 32-byte key for `password` and a stored `salt`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_derivation_with_salt", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivedKey pbkdf2_derivation_with_salt(byte* password, nuint password_length, uint iterations, byte* salt, nuint salt_length);
+
+        /// <summary>
+        ///  Frees both buffers of a [`Pbkdf2DerivationResult`], then sets the pointers
+        ///  to null and the lengths to 0, so a second call is harmless. Null is ignored.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "free_pbkdf2_derivation_result", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern void free_pbkdf2_derivation_result(Pbkdf2DerivationResult* result);
+
+        /// <summary>
+        ///  PBKDF2-HMAC-SHA256: a `key_length`-byte key (1 to 1024) from `password`
+        ///  with a fresh random 16-byte salt, at least 600,000 iterations. Free the
+        ///  result with `free_pbkdf2_derivation_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_sha256_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivationResult pbkdf2_sha256_derive(byte* password, nuint password_length, uint iterations, nuint key_length);
+
+        /// <summary>
+        ///  PBKDF2-HMAC-SHA256 with a stored `salt` (at least 16 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_sha256_derive_with_salt", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivedKey pbkdf2_sha256_derive_with_salt(byte* password, nuint password_length, byte* salt, nuint salt_length, uint iterations, nuint key_length);
+
+        /// <summary>
+        ///  PBKDF2-HMAC-SHA384: a `key_length`-byte key (1 to 1024) from `password`
+        ///  with a fresh random 16-byte salt, at least 600,000 iterations. Free the
+        ///  result with `free_pbkdf2_derivation_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_sha384_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivationResult pbkdf2_sha384_derive(byte* password, nuint password_length, uint iterations, nuint key_length);
+
+        /// <summary>
+        ///  PBKDF2-HMAC-SHA384 with a stored `salt` (at least 16 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_sha384_derive_with_salt", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivedKey pbkdf2_sha384_derive_with_salt(byte* password, nuint password_length, byte* salt, nuint salt_length, uint iterations, nuint key_length);
+
+        /// <summary>
+        ///  PBKDF2-HMAC-SHA512: a `key_length`-byte key (1 to 1024) from `password`
+        ///  with a fresh random 16-byte salt, at least 600,000 iterations. Free the
+        ///  result with `free_pbkdf2_derivation_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_sha512_derive", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivationResult pbkdf2_sha512_derive(byte* password, nuint password_length, uint iterations, nuint key_length);
+
+        /// <summary>
+        ///  PBKDF2-HMAC-SHA512 with a stored `salt` (at least 16 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "pbkdf2_sha512_derive_with_salt", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern Pbkdf2DerivedKey pbkdf2_sha512_derive_with_salt(byte* password, nuint password_length, byte* salt, nuint salt_length, uint iterations, nuint key_length);
+
+        /// <summary>
         ///  Hashes a password with scrypt. `cpu_memory_cost` is log₂N (10–20),
         ///  `block_size` (`r`) 1–32 and `parallelism` (`p`) 1–16; scrypt also needs
         ///  log₂N &lt; 16·r. Out-of-range values return `InvalidParameters` (6). The
@@ -592,32 +947,245 @@ namespace CasCoreLib
         [DllImport(__DllName, EntryPoint = "scrypt_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern CasVerifyResult scrypt_verify(byte* hash_to_check, byte* pass_to_check);
 
+        /// <summary>
+        ///  Hashes a password with yescrypt's default parameters (N = 4096, r = 32,
+        ///  p = 1: 16 MiB) and a random salt. Returns the `$y$` string to store.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "yescrypt_hash_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasStringResult yescrypt_hash_bytes(byte* password_bytes, nuint password_length);
+
+        /// <summary>
+        ///  Hashes a password with yescrypt. `cpu_memory_cost` is log₂N (10–20),
+        ///  `block_size` (`r`) 1–32 and `parallelism` (`p`) 1–16; memory use is about
+        ///  128·r·N bytes. Out-of-range values return `InvalidParameters` (6).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "yescrypt_hash_with_parameters_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasStringResult yescrypt_hash_with_parameters_bytes(byte* password_bytes, nuint password_length, byte cpu_memory_cost, uint block_size, uint parallelism);
+
+        /// <summary>
+        ///  Verifies a password against a `$y$` hash (a NUL-terminated string). A
+        ///  malformed hash returns `PasswordHashingFailed` (11), and one whose cost
+        ///  exceeds the hashing limits returns `InvalidParameters` (6) before any work.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "yescrypt_verify_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult yescrypt_verify_bytes(byte* hashed_password, byte* password_bytes, nuint password_length);
+
+        /// <summary>
+        ///  ML-DSA-65 key pair. Same as `ml_dsa_65_generate_signing_and_verification_key`.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "ml_dsa_generate_signing_and_verification_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern MlDsaKeyPairResult ml_dsa_generate_signing_and_verification_key();
 
+        /// <summary>
+        ///  ML-DSA-65 signature. Same as `ml_dsa_65_sign_message`.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "ml_dsa_sign_message", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern MlDsaSignature ml_dsa_sign_message(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length);
 
+        /// <summary>
+        ///  Verifies an ML-DSA-65 signature. Same as `ml_dsa_65_verify_signature`.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "ml_dsa_verify_signature", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern CasVerifyResult ml_dsa_verify_signature(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length);
 
+        /// <summary>
+        ///  ML-DSA-44 key pair: a 32-byte signing key (seed) and a 1312-byte
+        ///  verification key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_44_generate_signing_and_verification_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaKeyPairResult ml_dsa_44_generate_signing_and_verification_key();
+
+        /// <summary>
+        ///  ML-DSA-44 signature (2420 bytes) of `message`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_44_sign_message", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaSignature ml_dsa_44_sign_message(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an ML-DSA-44 signature.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_44_verify_signature", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ml_dsa_44_verify_signature(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  ML-DSA-44 signature of `message` bound to `context` (at most 255 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_44_sign_message_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaSignature ml_dsa_44_sign_message_with_context(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  Verifies an ML-DSA-44 signature made with `context`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_44_verify_signature_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ml_dsa_44_verify_signature_with_context(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  ML-DSA-65 key pair: a 32-byte signing key (seed) and a 1952-byte
+        ///  verification key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_65_generate_signing_and_verification_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaKeyPairResult ml_dsa_65_generate_signing_and_verification_key();
+
+        /// <summary>
+        ///  ML-DSA-65 signature (3309 bytes) of `message`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_65_sign_message", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaSignature ml_dsa_65_sign_message(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an ML-DSA-65 signature.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_65_verify_signature", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ml_dsa_65_verify_signature(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  ML-DSA-65 signature of `message` bound to `context` (at most 255 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_65_sign_message_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaSignature ml_dsa_65_sign_message_with_context(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  Verifies an ML-DSA-65 signature made with `context`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_65_verify_signature_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ml_dsa_65_verify_signature_with_context(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  ML-DSA-87 key pair: a 32-byte signing key (seed) and a 2592-byte
+        ///  verification key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_87_generate_signing_and_verification_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaKeyPairResult ml_dsa_87_generate_signing_and_verification_key();
+
+        /// <summary>
+        ///  ML-DSA-87 signature (4627 bytes) of `message`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_87_sign_message", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaSignature ml_dsa_87_sign_message(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies an ML-DSA-87 signature.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_87_verify_signature", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ml_dsa_87_verify_signature(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  ML-DSA-87 signature of `message` bound to `context` (at most 255 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_87_sign_message_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlDsaSignature ml_dsa_87_sign_message_with_context(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  Verifies an ML-DSA-87 signature made with `context`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_dsa_87_verify_signature_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ml_dsa_87_verify_signature_with_context(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  ML-KEM-512 key pair: a 1632-byte secret key and an 800-byte public key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_kem_512_generate_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemKeyPairResult ml_kem_512_generate_key_pair();
+
+        /// <summary>
+        ///  Encapsulates a fresh 32-byte shared secret to an ML-KEM-512 public key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_kem_512_encapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemEncapsulateResult ml_kem_512_encapsulate_shared_secret(byte* public_key, nuint public_key_length);
+
+        /// <summary>
+        ///  Decapsulates an ML-KEM-512 ciphertext with the secret key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_kem_512_decapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemDecapsulateResult ml_kem_512_decapsulate_shared_secret(byte* secret_key, nuint secret_key_length, byte* ciphertext, nuint ciphertext_length);
+
+        /// <summary>
+        ///  ML-KEM-768 key pair: a 2400-byte secret key and a 1184-byte public key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_kem_768_generate_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemKeyPairResult ml_kem_768_generate_key_pair();
+
+        /// <summary>
+        ///  Encapsulates a fresh 32-byte shared secret to an ML-KEM-768 public key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_kem_768_encapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemEncapsulateResult ml_kem_768_encapsulate_shared_secret(byte* public_key, nuint public_key_length);
+
+        /// <summary>
+        ///  Decapsulates an ML-KEM-768 ciphertext with the secret key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ml_kem_768_decapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemDecapsulateResult ml_kem_768_decapsulate_shared_secret(byte* secret_key, nuint secret_key_length, byte* ciphertext, nuint ciphertext_length);
+
+        /// <summary>
+        ///  ML-KEM-1024 key pair: a 3168-byte secret key and a 1568-byte public key.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "ml_kem_1024_generate_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern MlKemKeyPairResult ml_kem_1024_generate_key_pair();
 
+        /// <summary>
+        ///  Encapsulates a fresh 32-byte shared secret to an ML-KEM-1024 public key.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "ml_kem_1024_encapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern MlKemEncapsulateResult ml_kem_1024_encapsulate_shared_secret(byte* public_key, nuint public_key_length);
 
+        /// <summary>
+        ///  Decapsulates an ML-KEM-1024 ciphertext with the secret key.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "ml_kem_1024_decapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern MlKemDecapsulateResult ml_kem_1024_decapsulate_shared_secret(byte* secret_key, nuint secret_key_length, byte* ciphertext, nuint ciphertext_length);
 
+        /// <summary>
+        ///  SLH-DSA-SHAKE-128f key pair: a 64-byte signing key and a 32-byte
+        ///  verification key.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "slh_dsa_generate_signing_and_verification_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern SlhDsaKeyPairResult slh_dsa_generate_signing_and_verification_key();
 
+        /// <summary>
+        ///  SLH-DSA-SHAKE-128f signature (17088 bytes) of `message`.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "slh_dsa_sign_message", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern SlhDsaSignature slh_dsa_sign_message(byte* signing_key, nuint signing_key_length, byte* message, nuint message_length);
 
+        /// <summary>
+        ///  Verifies an SLH-DSA-SHAKE-128f signature.
+        /// </summary>
         [DllImport(__DllName, EntryPoint = "slh_dsa_verify_signature", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern CasVerifyResult slh_dsa_verify_signature(byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Key pair for `parameter_set` (an `SLH_DSA_*` constant). Free it with
+        ///  `free_slh_dsa_key_pair_result`. An unknown set returns `InvalidParameters`
+        ///  and null pointers.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "slh_dsa_parameter_set_generate_signing_and_verification_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SlhDsaKeyPairResult slh_dsa_parameter_set_generate_signing_and_verification_key(uint parameter_set);
+
+        /// <summary>
+        ///  Signature of `message` with `parameter_set` (an `SLH_DSA_*` constant).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "slh_dsa_parameter_set_sign_message", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SlhDsaSignature slh_dsa_parameter_set_sign_message(uint parameter_set, byte* signing_key, nuint signing_key_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Verifies a `parameter_set` signature of `message`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "slh_dsa_parameter_set_verify_signature", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult slh_dsa_parameter_set_verify_signature(uint parameter_set, byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length);
+
+        /// <summary>
+        ///  Signature of `message` with `parameter_set`, bound to `context` (at most
+        ///  255 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "slh_dsa_parameter_set_sign_message_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SlhDsaSignature slh_dsa_parameter_set_sign_message_with_context(uint parameter_set, byte* signing_key, nuint signing_key_length, byte* message, nuint message_length, byte* context, nuint context_length);
+
+        /// <summary>
+        ///  Verifies a `parameter_set` signature of `message` made with `context`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "slh_dsa_parameter_set_verify_signature_with_context", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult slh_dsa_parameter_set_verify_signature_with_context(uint parameter_set, byte* verification_key, nuint verification_key_length, byte* signature, nuint signature_length, byte* message, nuint message_length, byte* context, nuint context_length);
 
         /// <summary>
         ///  Frees both buffers of an [`SlhDsaKeyPairResult`] and nulls its fields, so a
@@ -647,6 +1215,34 @@ namespace CasCoreLib
         /// </summary>
         [DllImport(__DllName, EntryPoint = "free_ml_kem_encapsulate_result", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern void free_ml_kem_encapsulate_result(MlKemEncapsulateResult* result);
+
+        /// <summary>
+        ///  X-Wing key pair: a 32-byte secret key and a 1216-byte public key. Free it
+        ///  with `free_ml_kem_key_pair_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "x_wing_generate_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemKeyPairResult x_wing_generate_key_pair();
+
+        /// <summary>
+        ///  Encapsulates a fresh 32-byte shared secret to an X-Wing public key. Free
+        ///  the result with `free_ml_kem_encapsulate_result`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "x_wing_encapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemEncapsulateResult x_wing_encapsulate_shared_secret(byte* public_key, nuint public_key_length);
+
+        /// <summary>
+        ///  Decapsulates an X-Wing ciphertext with the secret key.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "x_wing_decapsulate_shared_secret", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern MlKemDecapsulateResult x_wing_decapsulate_shared_secret(byte* secret_key, nuint secret_key_length, byte* ciphertext, nuint ciphertext_length);
+
+        /// <summary>
+        ///  Returns `length` bytes (0 to 1,048,576) from the operating system's random
+        ///  number generator. It never panics: an oversized length or an RNG failure is
+        ///  an error code.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "os_random_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern RandomBytesResult os_random_bytes(nuint length);
 
         [DllImport(__DllName, EntryPoint = "get_key_pair", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern RsaKeyPair get_key_pair(nuint key_size);
@@ -737,6 +1333,145 @@ namespace CasCoreLib
         [DllImport(__DllName, EntryPoint = "sha256_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern CasVerifyResult sha256_bytes_verify(byte* data_to_hash, nuint data_len, byte* data_to_verify, nuint data_to_verify_len);
 
+        /// <summary>
+        ///  SHA-224 (FIPS 180-4): a 28-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_224_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult sha2_224_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the SHA-224 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_224_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult sha2_224_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  SHA-384 (FIPS 180-4): a 48-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_384_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult sha2_384_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the SHA-384 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_384_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult sha2_384_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  SHA-512/224 (FIPS 180-4): a 28-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_512_224_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult sha2_512_224_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the SHA-512/224 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_512_224_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult sha2_512_224_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  SHA-512/256 (FIPS 180-4): a 32-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_512_256_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult sha2_512_256_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the SHA-512/256 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha2_512_256_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult sha2_512_256_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  SHA3-224 (FIPS 202): a 28-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha3_224_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult sha3_224_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the SHA3-224 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha3_224_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult sha3_224_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  SHA3-384 (FIPS 202): a 48-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha3_384_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult sha3_384_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the SHA3-384 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "sha3_384_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult sha3_384_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  Ascon-Hash256 (NIST SP 800-232): a 32-byte digest.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ascon_hash256_bytes", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern SHAHashByteResult ascon_hash256_bytes(byte* data, nuint data_length);
+
+        /// <summary>
+        ///  Checks in constant time that `digest` is the Ascon-Hash256 digest of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ascon_hash256_bytes_verify", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ascon_hash256_bytes_verify(byte* data, nuint data_length, byte* digest, nuint digest_length);
+
+        /// <summary>
+        ///  Starts a stream under a 32-byte `key` with chunks of `chunk_size` plaintext
+        ///  bytes. Write the returned header first, then each sealed chunk.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_encryptor_new", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern StreamEncryptorNewResult stream_encryptor_new(uint cipher_number, byte* key, nuint key_length, nuint chunk_size);
+
+        /// <summary>
+        ///  Seals the next chunk, which must be exactly `chunk_size` bytes.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_encryptor_next", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern StreamChunkResult stream_encryptor_next(ulong encryptor, byte* chunk, nuint chunk_length);
+
+        /// <summary>
+        ///  Seals the final chunk (0 to `chunk_size` bytes) and ends the stream. The
+        ///  handle is released whether or not it succeeds.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_encryptor_last", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern StreamChunkResult stream_encryptor_last(ulong encryptor, byte* chunk, nuint chunk_length);
+
+        /// <summary>
+        ///  Abandons a stream, wiping its state. Harmless for 0, unknown, finished or
+        ///  already freed handles.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_encryptor_free", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern void stream_encryptor_free(ulong encryptor);
+
+        /// <summary>
+        ///  Opens a stream that starts with `header`, under a 32-byte `key`, with
+        ///  chunks of `chunk_size` plaintext bytes.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_decryptor_new", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern StreamDecryptorNewResult stream_decryptor_new(uint cipher_number, byte* key, nuint key_length, byte* header, nuint header_length, nuint chunk_size);
+
+        /// <summary>
+        ///  Opens the next chunk, which must be exactly `chunk_size + 16` bytes. The
+        ///  plaintext isn't final until `stream_decryptor_last` succeeds.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_decryptor_next", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern StreamChunkResult stream_decryptor_next(ulong decryptor, byte* chunk, nuint chunk_length);
+
+        /// <summary>
+        ///  Opens the final chunk (16 to `chunk_size + 16` bytes) and ends the stream.
+        ///  The handle is released whether or not it succeeds.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_decryptor_last", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern StreamChunkResult stream_decryptor_last(ulong decryptor, byte* chunk, nuint chunk_length);
+
+        /// <summary>
+        ///  Abandons a stream being decrypted, wiping its state. Harmless for 0,
+        ///  unknown, finished or already freed handles.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "stream_decryptor_free", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern void stream_decryptor_free(ulong decryptor);
+
         [DllImport(__DllName, EntryPoint = "generate_secret_and_public_key", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern x25519SecretPublicKeyResult generate_secret_and_public_key();
 
@@ -749,6 +1484,82 @@ namespace CasCoreLib
         /// </summary>
         [DllImport(__DllName, EntryPoint = "free_x25519_secret_public_key_result", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         internal static extern void free_x25519_secret_public_key_result(x25519SecretPublicKeyResult* result);
+
+        /// <summary>
+        ///  SHAKE128 (FIPS 202) of `data`: `output_length` bytes.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "shake128_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult shake128_hash(byte* data, nuint data_length, nuint output_length);
+
+        /// <summary>
+        ///  SHAKE256 (FIPS 202) of `data`: `output_length` bytes.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "shake256_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult shake256_hash(byte* data, nuint data_length, nuint output_length);
+
+        /// <summary>
+        ///  cSHAKE128 (SP 800-185) of `data` under `customization` (`S`).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "cshake128_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult cshake128_hash(byte* data, nuint data_length, byte* customization, nuint customization_length, nuint output_length);
+
+        /// <summary>
+        ///  cSHAKE256 (SP 800-185) of `data` under `customization` (`S`).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "cshake256_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult cshake256_hash(byte* data, nuint data_length, byte* customization, nuint customization_length, nuint output_length);
+
+        /// <summary>
+        ///  cSHAKE128 under the function name `N` and customization `S`. `N` is for
+        ///  functions NIST defines on cSHAKE (KMAC, TupleHash); applications should
+        ///  leave it empty and use `cshake128_hash`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "cshake128_hash_with_function_name", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult cshake128_hash_with_function_name(byte* data, nuint data_length, byte* function_name, nuint function_name_length, byte* customization, nuint customization_length, nuint output_length);
+
+        /// <summary>
+        ///  cSHAKE256 under the function name `N` and customization `S`. `N` is for
+        ///  functions NIST defines on cSHAKE (KMAC, TupleHash); applications should
+        ///  leave it empty and use `cshake256_hash`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "cshake256_hash_with_function_name", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult cshake256_hash_with_function_name(byte* data, nuint data_length, byte* function_name, nuint function_name_length, byte* customization, nuint customization_length, nuint output_length);
+
+        /// <summary>
+        ///  TurboSHAKE128 (RFC 9861, domain byte 0x1F) of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "turboshake128_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult turboshake128_hash(byte* data, nuint data_length, nuint output_length);
+
+        /// <summary>
+        ///  TurboSHAKE256 (RFC 9861, domain byte 0x1F) of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "turboshake256_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult turboshake256_hash(byte* data, nuint data_length, nuint output_length);
+
+        /// <summary>
+        ///  KT128 (KangarooTwelve, RFC 9861) of `data` under `customization`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "kt128_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult kt128_hash(byte* data, nuint data_length, byte* customization, nuint customization_length, nuint output_length);
+
+        /// <summary>
+        ///  KT256 (RFC 9861) of `data` under `customization`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "kt256_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult kt256_hash(byte* data, nuint data_length, byte* customization, nuint customization_length, nuint output_length);
+
+        /// <summary>
+        ///  Ascon-XOF128 (SP 800-232) of `data`.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ascon_xof128_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult ascon_xof128_hash(byte* data, nuint data_length, nuint output_length);
+
+        /// <summary>
+        ///  Ascon-CXOF128 (SP 800-232) of `data` under `customization` (at most 256 bytes).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ascon_cxof128_hash", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern XofResult ascon_cxof128_hash(byte* data, nuint data_length, byte* customization, nuint customization_length, nuint output_length);
 
         /// <summary>
         ///  Decompresses zstd data, producing at most 64 MiB of output
@@ -778,6 +1589,31 @@ namespace CasCoreLib
         internal static extern ZstdCompressResult compress(byte* data_to_compress, nuint data_to_compress_length, nuint level);
 
 
+    }
+
+    /// <summary>
+    ///  A key, sealed blob or plaintext from `aead_generate_key`, `aead_seal` or
+    ///  `aead_open`.
+    ///
+    ///  The caller owns `bytes_ptr` and frees it once with `free_bytes`, which wipes
+    ///  it (keys and plaintexts are secret). It is null when `error_code` is
+    ///  non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct AeadResult
+    {
+        public byte* bytes_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidKey` (1) for a key of the wrong length,
+        ///  `InvalidInput` (4) for a sealed blob too short to hold a nonce and tag
+        ///  (or a null pointer with a non-zero length), `InvalidParameters` (6) for
+        ///  an unknown `mode`, `EncryptionFailed` (7) for an AES-CCM message over
+        ///  16 MiB, `DecryptionFailed` (8) when the blob or AAD doesn't
+        ///  authenticate, and `RngFailed` (14) if the OS random number generator
+        ///  fails.
+        /// </summary>
+        public int error_code;
     }
 
     /// <summary>
@@ -890,6 +1726,26 @@ namespace CasCoreLib
     {
         public byte* plaintext;
         public nuint length;
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  Wrapped or unwrapped key from the `aes_*_kw*` functions.
+    ///
+    ///  The caller owns `key_ptr` and frees it once with `free_bytes`, which wipes
+    ///  it (an unwrapped key is secret). It is null when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct AesKeyWrapResult
+    {
+        public byte* key_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidKey` (1) for a KEK of the wrong length,
+        ///  `InvalidInput` (4) for key data of a length the mode can't wrap or
+        ///  unwrap (or a null pointer with a non-zero length), and
+        ///  `DecryptionFailed` (8) when unwrapping fails its integrity check.
+        /// </summary>
         public int error_code;
     }
 
@@ -1009,6 +1865,85 @@ namespace CasCoreLib
     }
 
     /// <summary>
+    ///  AES-CMAC tag from `aes_128_cmac_sign` / `aes_256_cmac_sign`.
+    ///
+    ///  The caller owns `tag_ptr` and frees it once with `free_bytes`. It is null
+    ///  when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct CmacSignResult
+    {
+        public byte* tag_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidKey` (1) when the key isn't 16 bytes (AES-128)
+        ///  or 32 bytes (AES-256), and `InvalidInput` (4) for a null pointer with a
+        ///  non-zero length.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  PEM-encoded elliptic-curve key pair from `ecdsa_generate_key_pair` or
+    ///  `ecdh_generate_key_pair`: `private_key` is PKCS#8 (`PRIVATE KEY`) and
+    ///  secret, `public_key` is SPKI (`PUBLIC KEY`).
+    ///
+    ///  The caller owns both strings and must free them: pass the struct to
+    ///  [`free_ec_key_pair_result`], or call `free_cstring` (not `free_bytes`) once
+    ///  on each pointer. Both are null when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct EcKeyPairResult
+    {
+        public byte* private_key;
+        public byte* public_key;
+        /// <summary>
+        ///  `0` on success. `InvalidParameters` (6) for an unknown `curve`,
+        ///  `KeyGenerationFailed` (10) if the OS random number generator fails.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  ECDSA signature from `ecdsa_sign` (IEEE P1363) or `ecdsa_sign_der` (DER).
+    ///
+    ///  The caller owns `signature_ptr` and frees it with `free_bytes`. It is null
+    ///  when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct EcdsaSignatureResult
+    {
+        public byte* signature_ptr;
+        public nuint signature_length;
+        /// <summary>
+        ///  `0` on success. `InvalidPemKey` (5) for a key that can't be parsed or
+        ///  is for another curve, `InvalidParameters` (6) for an unknown `curve`.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  ECDH shared secret from `ecdh_diffie_hellman`: the x-coordinate of the
+    ///  shared point, padded to the field size.
+    ///
+    ///  The caller owns `shared_secret_ptr` (secret) and frees it with
+    ///  `free_bytes`. It is null when `error_code` is non-zero. Pass it through a
+    ///  KDF such as `hkdf_sha256_derive` before using it as a key.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct EcdhSharedSecretResult
+    {
+        public byte* shared_secret_ptr;
+        public nuint shared_secret_length;
+        /// <summary>
+        ///  `0` on success. `InvalidPemKey` (5) for a key that can't be parsed, is
+        ///  for another curve, or (the peer's) isn't a valid point;
+        ///  `InvalidParameters` (6) for an unknown `curve`.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
     ///  Ed25519 key pair from `get_ed25519_key_pair_bytes`.
     ///
     ///  The caller owns both buffers and must free them: pass the struct to
@@ -1070,6 +2005,27 @@ namespace CasCoreLib
     internal unsafe partial struct CasStringResult
     {
         public byte* value;
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  Pseudorandom key or derived key from the `hkdf_*` and `x963_kdf_*`
+    ///  functions.
+    ///
+    ///  The caller owns `key_ptr` and frees it once with `free_bytes`; it is secret,
+    ///  and `free_bytes` wipes it. It is null when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct HkdfResult
+    {
+        public byte* key_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidKey` (1) when a PRK is shorter than the hash
+        ///  output or an X9.63 shared secret is empty, `InvalidInput` (4) for a null
+        ///  pointer with a non-zero length, and `InvalidParameters` (6) for an
+        ///  output length of 0 or more than 255 times the hash output.
+        /// </summary>
         public int error_code;
     }
 
@@ -1186,7 +2142,53 @@ namespace CasCoreLib
     }
 
     /// <summary>
-    ///  SLH-DSA key pair from `slh_dsa_generate_signing_and_verification_key`.
+    ///  Key and generated salt from `pbkdf2_derivation` or the
+    ///  `pbkdf2_sha*_derive` functions.
+    ///
+    ///  The caller owns both buffers and must free them: pass the struct to
+    ///  `free_pbkdf2_derivation_result`, or call `free_bytes` once on each pointer.
+    ///  `key` is secret. From `pbkdf2_derivation`, `salt` is the 22-character PHC
+    ///  "B64" salt string as ASCII bytes; from `pbkdf2_sha*_derive` it is 16 raw
+    ///  random bytes. Store it as-is to derive the key again. Both are null when
+    ///  `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct Pbkdf2DerivationResult
+    {
+        public byte* key;
+        public nuint key_length;
+        public byte* salt;
+        public nuint salt_length;
+        /// <summary>
+        ///  `0` on success. `InvalidParameters` (6) for fewer than 600,000
+        ///  iterations, `InvalidInput` (4) for a null pointer with a non-zero length.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  Key from `pbkdf2_derivation_with_salt` or the `pbkdf2_sha*_derive_with_salt`
+    ///  functions.
+    ///
+    ///  The caller owns `key` (secret) and frees it once with `free_bytes`. It is
+    ///  null when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct Pbkdf2DerivedKey
+    {
+        public byte* key;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidParameters` (6) for fewer than 600,000
+        ///  iterations or a salt under 16 bytes, `InvalidInput` (4) for a null
+        ///  pointer with a non-zero length.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  SLH-DSA key pair from `slh_dsa_generate_signing_and_verification_key` or
+    ///  `slh_dsa_parameter_set_generate_signing_and_verification_key`.
     ///
     ///  The caller owns both buffers and must free them: pass the struct to
     ///  [`free_slh_dsa_key_pair_result`], or call `free_bytes` once on each pointer.
@@ -1200,13 +2202,14 @@ namespace CasCoreLib
         public byte* verification_key_ptr;
         public nuint verification_key_length;
         /// <summary>
-        ///  `0` on success. Generation takes no caller input.
+        ///  `0` on success. `InvalidParameters` (6) for an unknown `parameter_set`.
         /// </summary>
         public int error_code;
     }
 
     /// <summary>
-    ///  SLH-DSA signature from `slh_dsa_sign_message`.
+    ///  SLH-DSA signature from `slh_dsa_sign_message` or the
+    ///  `slh_dsa_parameter_set_sign_message*` functions.
     ///
     ///  The caller owns `signature_ptr` and frees it with `free_bytes`. It is null
     ///  when `error_code` is non-zero.
@@ -1220,7 +2223,8 @@ namespace CasCoreLib
     }
 
     /// <summary>
-    ///  ML-DSA key pair from `ml_dsa_generate_signing_and_verification_key`.
+    ///  ML-DSA key pair from the `ml_dsa_*generate_signing_and_verification_key`
+    ///  functions.
     ///
     ///  The caller owns both buffers and must free them: pass the struct to
     ///  [`free_ml_dsa_key_pair_result`], or call `free_bytes` once on each pointer.
@@ -1240,7 +2244,7 @@ namespace CasCoreLib
     }
 
     /// <summary>
-    ///  ML-DSA signature from `ml_dsa_sign_message`.
+    ///  ML-DSA signature from the `ml_dsa_*sign_message*` functions.
     ///
     ///  The caller owns `signature_ptr` and frees it with `free_bytes`. It is null
     ///  when `error_code` is non-zero.
@@ -1254,7 +2258,8 @@ namespace CasCoreLib
     }
 
     /// <summary>
-    ///  ML-KEM-1024 key pair from `ml_kem_1024_generate_key_pair`.
+    ///  ML-KEM key pair from the `ml_kem_*_generate_key_pair` functions, or an
+    ///  X-Wing key pair from `x_wing_generate_key_pair`.
     ///
     ///  The caller owns both buffers and must free them: pass the struct to
     ///  [`free_ml_kem_key_pair_result`], or call `free_bytes` once on each pointer.
@@ -1274,7 +2279,8 @@ namespace CasCoreLib
     }
 
     /// <summary>
-    ///  ML-KEM-1024 encapsulation from `ml_kem_1024_encapsulate_shared_secret`.
+    ///  ML-KEM encapsulation from the `ml_kem_*_encapsulate_shared_secret` functions,
+    ///  or an X-Wing one from `x_wing_encapsulate_shared_secret`.
     ///
     ///  The caller owns both buffers and must free them: pass the struct to
     ///  [`free_ml_kem_encapsulate_result`], or call `free_bytes` once on each
@@ -1292,7 +2298,8 @@ namespace CasCoreLib
     }
 
     /// <summary>
-    ///  ML-KEM-1024 decapsulation from `ml_kem_1024_decapsulate_shared_secret`.
+    ///  ML-KEM decapsulation from the `ml_kem_*_decapsulate_shared_secret` functions,
+    ///  or an X-Wing one from `x_wing_decapsulate_shared_secret`.
     ///
     ///  The caller owns `shared_secret_ptr` (secret) and frees it with
     ///  `free_bytes`. It is null when `error_code` is non-zero.
@@ -1302,6 +2309,27 @@ namespace CasCoreLib
     {
         public byte* shared_secret_ptr;
         public nuint shared_secret_length;
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  Bytes from `os_random_bytes`.
+    ///
+    ///  The caller owns `bytes_ptr` and frees it once with `free_bytes`, which wipes
+    ///  it (the bytes are often a key). It is null when `error_code` is non-zero,
+    ///  and when `length` is 0 it points to an empty buffer that still needs
+    ///  `free_bytes`.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct RandomBytesResult
+    {
+        public byte* bytes_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidParameters` (6) for a length over 1 MiB
+        ///  (1,048,576 bytes), `RngFailed` (14) if the operating system's random
+        ///  number generator fails.
+        /// </summary>
         public int error_code;
     }
 
@@ -1353,6 +2381,67 @@ namespace CasCoreLib
     }
 
     /// <summary>
+    ///  A new STREAM encryptor from `stream_encryptor_new`: its handle and the
+    ///  header that goes first in the stream.
+    ///
+    ///  The caller owns `header_ptr` (not secret) and frees it once with
+    ///  `free_bytes`. `encryptor` is a handle, not a pointer: pass it to
+    ///  `stream_encryptor_next` / `stream_encryptor_last`, and to
+    ///  `stream_encryptor_free` to abandon the stream early. On failure
+    ///  `encryptor` is 0 and `header_ptr` is null.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct StreamEncryptorNewResult
+    {
+        public ulong encryptor;
+        public byte* header_ptr;
+        public nuint header_length;
+        /// <summary>
+        ///  `0` on success. `InvalidKey` (1) for a key that isn't 32 bytes,
+        ///  `InvalidParameters` (6) for an unknown `cipher` or a chunk size of 0 or
+        ///  more than 16 MiB, `RngFailed` (14) if the OS random number generator
+        ///  fails.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  A new STREAM decryptor from `stream_decryptor_new`. `decryptor` is a
+    ///  handle, as for [`StreamEncryptorNewResult`]; it is 0 on failure.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct StreamDecryptorNewResult
+    {
+        public ulong decryptor;
+        /// <summary>
+        ///  `0` on success. `InvalidKey` (1), `InvalidNonce` (2) for a header of the
+        ///  wrong length for `cipher`, `InvalidParameters` (6) as for the encryptor.
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  One sealed or opened chunk from the `stream_*_next` / `stream_*_last`
+    ///  functions.
+    ///
+    ///  The caller owns `bytes_ptr` and frees it once with `free_bytes`, which wipes
+    ///  it (an opened chunk is plaintext). It is null when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct StreamChunkResult
+    {
+        public byte* bytes_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidInput` (4) for a chunk of the wrong length, or
+        ///  a handle that is unknown, already finished or freed (or in use on
+        ///  another thread); `DecryptionFailed` (8) for a chunk that doesn't
+        ///  authenticate (and for every chunk after one that didn't).
+        /// </summary>
+        public int error_code;
+    }
+
+    /// <summary>
     ///  X25519 key pair from `generate_secret_and_public_key`.
     ///
     ///  The caller owns both buffers and must free them: pass the struct to
@@ -1384,6 +2473,26 @@ namespace CasCoreLib
     {
         public byte* shared_secret;
         public nuint shared_secret_length;
+        public int error_code;
+    }
+
+    /// <summary>
+    ///  Output of an extendable-output function from the `shake*`, `cshake*`,
+    ///  `turboshake*`, `kt*` and `ascon_*xof128` functions.
+    ///
+    ///  The caller owns `output_ptr` and frees it once with `free_bytes`. It is
+    ///  null when `error_code` is non-zero.
+    /// </summary>
+    [StructLayout(LayoutKind.Sequential)]
+    internal unsafe partial struct XofResult
+    {
+        public byte* output_ptr;
+        public nuint length;
+        /// <summary>
+        ///  `0` on success. `InvalidParameters` (6) for an output length of 0 or
+        ///  more than 1 MiB, or an Ascon-CXOF128 customization string over 256
+        ///  bytes; `InvalidInput` (4) for a null pointer with a non-zero length.
+        /// </summary>
         public int error_code;
     }
 

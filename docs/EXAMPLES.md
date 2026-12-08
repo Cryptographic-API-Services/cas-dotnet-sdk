@@ -598,7 +598,7 @@ catch (CasException ex) when (ex.ErrorCode == CasErrorCode.DecompressionLimitExc
 
 
 ### Error Handling
-A failure in the native library throws a `CasException`. `ErrorCode` gives the failure category, and `RawErrorCode` keeps the native code. A code this SDK version doesn't recognize maps to `CasErrorCode.Unknown`, never to `Success`.
+A failure in the native library throws a `CasException`. `ErrorCode` gives the failure category, and `RawErrorCode` keeps the native code. A code this SDK version doesn't recognize maps to `CasErrorCode.Unknown`, never to `Success`. `CasErrorCode.RngFailed` means the operating system's random number generator failed while generating a key, nonce or salt; the native library reports it instead of crashing.
 
 ```csharp
 using CasDotnetSdk.Helpers;

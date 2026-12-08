@@ -62,6 +62,8 @@ namespace CasDotnetSdk.Helpers
                     return "compression failed.";
                 case (int)CasErrorCode.DecompressionLimitExceeded:
                     return "the decompressed output would exceed the size limit.";
+                case (int)CasErrorCode.RngFailed:
+                    return "the operating system's random number generator failed.";
                 default:
                     return $"the native library returned an unknown error code ({errorCode}).";
             }
