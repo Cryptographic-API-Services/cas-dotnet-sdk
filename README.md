@@ -2,7 +2,7 @@
 
 [![image](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/UAGqKfmvUS)
 
-> **Security alert (December 2026): post-quantum migration.** The NSA has advised an immediate move to post-quantum cryptography. This library includes the NIST standards ML-KEM-1024, ML-DSA-65 and SLH-DSA-SHAKE-128f. Its RSA, X25519, Ed25519 and HPKE functions are quantum-vulnerable. Read the [full security alert](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/blob/main/SECURITY-ALERT.md).
+> **Security alert (December 2026): post-quantum migration.** The NSA has advised an immediate move to post-quantum cryptography. This library includes every parameter set of the NIST standards ML-KEM, ML-DSA and SLH-DSA, and the X-Wing hybrid KEM. Its RSA, X25519, Ed25519, ECDSA, ECDH and HPKE functions are quantum-vulnerable. Read the [full security alert](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/blob/main/SECURITY-ALERT.md).
 
 ## Overview
 
@@ -11,8 +11,11 @@ CAS .NET SDK is a comprehensive cryptographic toolkit for .NET, designed to prov
 - **Official NuGet Package:** [cas-dotnet-sdk](https://www.nuget.org/packages/cas-dotnet-sdk)
 
 ## Features
-- Modern cryptographic primitives: digital signatures (RSA, Ed25519), hashing, and more
-- Password hashing (Argon2, SCrypt, BCrypt) with configurable cost parameters
+- Post-quantum key encapsulation (ML-KEM, X-Wing) and signatures (ML-DSA, SLH-DSA)
+- Authenticated encryption, including streaming for large files, and AES key wrapping
+- Digital signatures (RSA, Ed25519, ECDSA), key exchange (X25519, ECDH) and key derivation (HKDF)
+- Hashing, extendable-output functions, HMAC and CMAC
+- Password hashing (Argon2, SCrypt, BCrypt, yescrypt) with configurable cost parameters, and PBKDF2
 - Seamless integration with [cas-lib](https://github.com/Cryptographic-API-Services/cas-lib) Rust FFI layer for optimal performance
 - Unified interface: no need to manage multiple cryptography packages or surf disparate documentation
 - Built on trusted, open-source cryptography libraries

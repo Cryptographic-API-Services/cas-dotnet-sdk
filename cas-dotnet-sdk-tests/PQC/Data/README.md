@@ -33,6 +33,16 @@ those builds collide ("the file is being used by another process").
 | `wycheproof_mldsa_65_verify.json` | `mldsa_65_verify_test.json` | `MLDSAWrapperTests.WycheproofSignatureVerificationVectors` |
 | `wycheproof_rsa_pkcs1_{2048,3072,4096}_sha256.json` | `rsa_signature_{2048,3072,4096}_sha256_test.json` | `Wycheproof/RsaWycheproofTests.cs` (`RSAWrapper.Verify`, RS256) |
 | `wycheproof_rsa_pss_{2048,3072,4096}_sha256_mgf1_32.json` | `rsa_pss_{2048,3072,4096}_sha256_mgf1_32_test.json` | `Wycheproof/RsaWycheproofTests.cs` (`RSAWrapper.VerifyPss`, PS256) |
+| `wycheproof_hkdf_sha{256,384,512}.json` | `hkdf_sha{256,384,512}_test.json` | `KDF/KdfWrapperTests.cs` |
+| `wycheproof_hmac_{sha384,sha512,sha3_256,sha3_384,sha3_512}.json` | `hmac_*_test.json` | `MacWrapperTests.cs` |
+| `wycheproof_aes_cmac.json` | `aes_cmac_test.json` | `MacWrapperTests.cs` |
+| `wycheproof_aes_wrap.json`, `wycheproof_aes_kwp.json` | `aes_wrap_test.json`, `aes_kwp_test.json` | `AesKeyWrapWrapperTests.cs` |
+| `wycheproof_{xchacha20_poly1305,aes_ccm,aes_eax,aead_aes_siv_cmac}.json` | same, `_test.json` | `AeadWrapperTests.cs` (`Open`) |
+| `wycheproof_ecdsa_{secp256r1_sha256,secp384r1_sha384,secp521r1_sha512,secp256k1_sha256}{,_p1363}.json` | same, `_test.json` | `EllipticCurveTests.cs` (`VerifyDer`, `Verify`) |
+| `wycheproof_ecdsa_secp256k1_sha256_bitcoin.json` | `ecdsa_secp256k1_sha256_bitcoin_test.json` | `EllipticCurveTests.cs` (`VerifySecp256k1LowSDer`) |
+| `wycheproof_ecdh_{secp256r1_pem,secp384r1_pem,secp521r1_pem,secp256k1}.json` | same, `_test.json` | `EllipticCurveTests.cs` |
+| `wycheproof_mlkem_{512,768}_decaps.json` | `mlkem_{512,768}_semi_expanded_decaps_test.json` | `PqcParameterSetTests.cs` |
+| `wycheproof_mldsa_{44,87}_{sign,verify}.json` | `mldsa_{44,87}_{sign_seed,verify}_test.json` | `PqcParameterSetTests.cs`, which also runs the ML-DSA-65 files with their contexts |
 
 - **Pinned and checked:** the target downloads from a fixed commit,
   `WycheproofCommit` in `cas-dotnet-sdk-tests.csproj` (logged as `Fetching
@@ -85,14 +95,17 @@ reported in the failure message.
   public wrappers reject empty input up front.
 - **HMAC truncated-tag groups** — the SDK always returns the full 32-byte tag, so
   these groups compare the truncated tag and skip `HmacVerifyBytes`.
-- **ML-DSA vectors with a context string, a hedged `rnd`, or a precomputed μ** —
-  the SDK signs deterministically over the full message with an empty context.
+- **ML-DSA vectors with a hedged `rnd` or a precomputed μ** — the SDK signs
+  deterministically over the full message.
+- **AEAD vectors with other nonce or tag lengths, and AES-192** (also for AES-CMAC,
+  AES-KW and AES-KWP) — each `AeadMode` has one nonce length and a 16-byte tag.
 
 ### Not covered
 
 - **ChaCha20-Poly1305, AES-GCM-SIV** — no Wycheproof tests yet; covered by the
   RFC 8439 / RFC 8452 vectors in their wrapper tests.
-- **HMAC-SHA512** — not exposed by the .NET SDK.
+- **PBKDF2** — the vectors use fewer iterations than cas-lib's minimum; the tests
+  compare with .NET's `Rfc2898DeriveBytes`.
 - **Ascon** — Wycheproof only ships vectors for the pre-standard Ascon v1.2
   family; the SP 800-232 Ascon-AEAD128 that `cas-lib` implements is covered by
   NIST ACVP vectors.

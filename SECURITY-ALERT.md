@@ -39,7 +39,7 @@ Watch for:
 
 ## Summary
 
-On December 2, 2026 the NSA told owners, operators and vendors of National Security Systems to immediately accelerate the move to post-quantum cryptography (PQC). The same day, major technology companies issued a joint statement backing the guidance. Cryptographic API Services already ships the NIST PQC standards. **If you use RSA, X25519, Ed25519 or HPKE from these libraries to protect long-lived data or identities, plan your move to the PQC algorithms below now.**
+On December 2, 2026 the NSA told owners, operators and vendors of National Security Systems to immediately accelerate the move to post-quantum cryptography (PQC). The same day, major technology companies issued a joint statement backing the guidance. Cryptographic API Services already ships the NIST PQC standards. **If you use RSA, X25519, Ed25519, ECDSA, ECDH or HPKE from these libraries to protect long-lived data or identities, plan your move to the PQC algorithms below now.**
 
 ## What happened
 
@@ -53,13 +53,14 @@ On December 2, 2026 the NSA told owners, operators and vendors of National Secur
 
 | Purpose | Algorithm | Standard |
 |---|---|---|
-| Key encapsulation | ML-KEM-1024 | FIPS 203 |
-| Signatures | ML-DSA-65 | FIPS 204 |
-| Signatures (hash-based, conservative) | SLH-DSA-SHAKE-128f | FIPS 205 |
+| Key encapsulation | ML-KEM-512, ML-KEM-768, ML-KEM-1024 (default) | FIPS 203 |
+| Key encapsulation (hybrid) | X-Wing (X25519 + ML-KEM-768) | IETF draft |
+| Signatures | ML-DSA-44, ML-DSA-65 (default), ML-DSA-87 | FIPS 204 |
+| Signatures (hash-based, conservative) | SLH-DSA, all 12 parameter sets (default SLH-DSA-SHAKE-128f) | FIPS 205 |
 
 **Symmetric (quantum-resistant at 256-bit keys):** AES-256-GCM, AES-256-GCM-SIV, ChaCha20-Poly1305. Prefer AES-256 over AES-128 for data that must stay confidential for many years.
 
-**Quantum-vulnerable (plan to migrate):** RSA, X25519 key exchange, Ed25519 signatures, and HPKE (its KEM is X25519-HKDF-SHA256). Data encrypted today with these can be recorded now and decrypted later ("harvest now, decrypt later").
+**Quantum-vulnerable (plan to migrate):** RSA, X25519 and ECDH key exchange, Ed25519 and ECDSA signatures, and HPKE (its KEM is X25519-HKDF-SHA256). Data encrypted today with these can be recorded now and decrypted later ("harvest now, decrypt later").
 
 > **Caveat:** the RustCrypto `ml-kem`, `ml-dsa` and `slh-dsa` crates underneath cas-lib are pre-1.0 and have not been independently audited. Weigh that against your threat model.
 
@@ -95,3 +96,4 @@ Registry PQC status as of the last review:
 ## Change log
 
 - 2026-12-06: Initial alert after the NSA advisory and industry joint statement.
+- 2026-12-23: Algorithm tables updated for cas-core-lib 2.x: more ML-KEM, ML-DSA and SLH-DSA parameter sets, X-Wing, ECDSA and ECDH. External sources not re-reviewed.

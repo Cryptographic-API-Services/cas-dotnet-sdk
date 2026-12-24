@@ -35,5 +35,10 @@ namespace CasDotnetSdk.Helpers
         /// (64 MiB by default).
         /// </summary>
         DecompressionLimitExceeded = 13,
+        /// <summary>
+        /// The operating system's random number generator failed. cas-lib reports it
+        /// instead of panicking (from cas-core-lib built on cas-lib 0.8.0).
+        /// </summary>
+        RngFailed = 14,
     }
 }

@@ -53,8 +53,8 @@ namespace CasDotnetSdkTests
             Assert.Equal(first, second);
         }
 
-        // NIST ACVP ML-DSA-65 (FIPS 204) sigVer known-answer vectors. cas-lib verifies the
-        // external, pure interface with an empty context, so only those run; pre-hash, internal
+        // NIST ACVP ML-DSA-65 (FIPS 204) sigVer known-answer vectors, through the overload without
+        // a context (PqcParameterSetTests covers contexts and the other sets), so only those run; pre-hash, internal
         // (externalMu or not), context and other parameter-set vectors are skipped (counted).
         [Fact]
         public void NistSignatureVerificationVectors()
@@ -93,7 +93,8 @@ namespace CasDotnetSdkTests
         }
 
         // Project Wycheproof ML-DSA-65 verification vectors.
-        // cas-lib verifies with an empty context, so tests that carry a non-empty ctx are skipped.
+        // Uses the overload without a context, so tests that carry a non-empty ctx are skipped here;
+        // PqcParameterSetTests runs them.
         [Fact]
         public void WycheproofSignatureVerificationVectors()
         {
@@ -135,7 +136,7 @@ namespace CasDotnetSdkTests
         }
 
         // Project Wycheproof ML-DSA-65 deterministic signing (seed) vectors.
-        // cas-lib signs deterministically with an empty context and takes the
+        // The overload without a context signs deterministically and takes the
         // 32-byte seed as the signing key, so vectors that need a non-empty
         // context, a hedged rnd, or a precomputed mu (Sign_internal, which carries
         // no message) can't be expressed through the API and are skipped (counted).
