@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.1.0](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/compare/v2.0.2...v2.1.0) (2026-12-24)
+
+
+### Added
+
+* AES-KW and AES-KWP key wrapping ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* ECDSA and ECDH on P-256, P-384, P-521 and secp256k1, with strict low-S verification ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* every ML-KEM, ML-DSA and SLH-DSA parameter set, with context strings for signatures ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* HKDF, ANSI X9.63 KDF and random bytes ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* HMAC with SHA-384, SHA-512 and SHA-3, and AES-CMAC ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* more SHA-2 and SHA-3 widths, Ascon-Hash256 and extendable-output functions ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* PBKDF2 and yescrypt ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* streaming AEAD encryption and decryption ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* X-Wing hybrid key encapsulation ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+* XChaCha20-Poly1305, XAES-256-GCM, AES-SIV, AES-CCM, AES-EAX and AES-OCB3 ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+
+
+### Other
+
+* bump cas-core-lib to 2.1 ([ef36dd2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/commit/ef36dd212f444294ca2aa595914d676e7562bdbb))
+
 ## [2.0.2](https://github.com/Cryptographic-API-Services/cas-dotnet-sdk/compare/v2.0.1...v2.0.2) (2026-12-06)
 
 
