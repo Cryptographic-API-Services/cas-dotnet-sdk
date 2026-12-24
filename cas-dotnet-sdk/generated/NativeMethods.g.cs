@@ -454,6 +454,22 @@ namespace CasCoreLib
         internal static extern CasVerifyResult ecdsa_verify_der(uint curve, byte* public_key, byte* message, nuint message_length, byte* signature, nuint signature_length);
 
         /// <summary>
+        ///  Like `ecdsa_verify` for secp256k1, but a high-S signature (`s &gt; n / 2`) is
+        ///  not valid, as Bitcoin (BIP-62 / BIP-146) and Ethereum require. `public_key`
+        ///  is a NUL-terminated SPKI PEM; the signature is IEEE P1363 (`r || s`).
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_secp256k1_verify_low_s", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ecdsa_secp256k1_verify_low_s(byte* public_key, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
+        ///  Like `ecdsa_verify_der` for secp256k1, but a high-S signature (`s &gt; n / 2`)
+        ///  is not valid, as Bitcoin (BIP-62 / BIP-146) and Ethereum require.
+        ///  `public_key` is a NUL-terminated SPKI PEM; the signature is strict DER.
+        /// </summary>
+        [DllImport(__DllName, EntryPoint = "ecdsa_secp256k1_verify_der_low_s", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+        internal static extern CasVerifyResult ecdsa_secp256k1_verify_der_low_s(byte* public_key, byte* message, nuint message_length, byte* signature, nuint signature_length);
+
+        /// <summary>
         ///  ECDH key pair for `curve` (an `EC_CURVE_*` constant). Free it with
         ///  `free_ec_key_pair_result`.
         /// </summary>

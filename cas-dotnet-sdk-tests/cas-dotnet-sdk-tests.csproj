@@ -48,6 +48,11 @@
     <None Remove="build\**" />
   </ItemGroup>
 
+  <!-- Outputs of an earlier release, read by ReleaseCompatibilityTests. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Compatibility\release-2.0.2.json" LogicalName="release-2.0.2.json" />
+  </ItemGroup>
+
   <!--
     Project Wycheproof known-answer vectors are downloaded from C2SP/wycheproof
     (testvectors_v1/) instead of being committed (matching the cas-typescript-sdk
