@@ -6,7 +6,8 @@ namespace CasDotnetSdk.PasswordHashers
     {
         Argon2 = 1,
         BCrypt = 2,
-        SCrypt = 3
+        SCrypt = 3,
+        Yescrypt = 4
     }
 
     public static class PasswordHasherFactory
@@ -18,6 +19,7 @@ namespace CasDotnetSdk.PasswordHashers
                 PasswordHasherType.Argon2 => new Argon2Wrapper(),
                 PasswordHasherType.BCrypt => new BcryptWrapper(),
                 PasswordHasherType.SCrypt => new SCryptWrapper(),
+                PasswordHasherType.Yescrypt => new YescryptWrapper(),
                 _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unsupported password hasher type.")
             };
         }
