@@ -98,6 +98,40 @@
     <WycheproofVector Include="wycheproof_rsa_pss_2048_sha256_mgf1_32.json" Upstream="rsa_pss_2048_sha256_mgf1_32_test.json" Sha256="7f6efafc160f4816b96cbf1c12188a31051d7e3f001e27505d9edb5f2a0e325c" />
     <WycheproofVector Include="wycheproof_rsa_pss_3072_sha256_mgf1_32.json" Upstream="rsa_pss_3072_sha256_mgf1_32_test.json" Sha256="cca48433e6d1accb57f65b3396c4f4dd93c776467101c3f0948e74c283fd4749" />
     <WycheproofVector Include="wycheproof_rsa_pss_4096_sha256_mgf1_32.json" Upstream="rsa_pss_4096_sha256_mgf1_32_test.json" Sha256="e627cbf5139a01e0a446c4fe15911f6268224fdd3ef4a1eb714b3942b5686410" />
+    <WycheproofVector Include="wycheproof_aead_aes_siv_cmac.json" Upstream="aead_aes_siv_cmac_test.json" Sha256="1932de9a77d4c81815466b6f748351dbe533cfa6b5154cf1112965f709c408f1" />
+    <WycheproofVector Include="wycheproof_aes_ccm.json" Upstream="aes_ccm_test.json" Sha256="e713a981df1f261098245f4a1031a34a611df93e0d83f4a6a2c1a13e9ba62d7b" />
+    <WycheproofVector Include="wycheproof_aes_cmac.json" Upstream="aes_cmac_test.json" Sha256="c1b441008b5355d8070c50e2533f9c1230759015268c3770ea4b0d6d19f8f134" />
+    <WycheproofVector Include="wycheproof_aes_eax.json" Upstream="aes_eax_test.json" Sha256="70bb17651a8f8a3d9bb4313a63cad0f06ee6300f0c530760144052c09b595e40" />
+    <WycheproofVector Include="wycheproof_aes_kwp.json" Upstream="aes_kwp_test.json" Sha256="e89624734deeba8bb937acba5381a5cb137c7050bf8bfd0bd70bd8438170b436" />
+    <WycheproofVector Include="wycheproof_aes_wrap.json" Upstream="aes_wrap_test.json" Sha256="2fdb3661fd8823d1ec50e03886b24066415018975677dff83d83e77f5a51562d" />
+    <WycheproofVector Include="wycheproof_ecdh_secp256k1.json" Upstream="ecdh_secp256k1_test.json" Sha256="049fa2be70e9db836a043aba6132b53cd97de4c0de5277bca6d65a2770075cae" />
+    <WycheproofVector Include="wycheproof_ecdh_secp256r1_pem.json" Upstream="ecdh_secp256r1_pem_test.json" Sha256="64ebeda982c3c1b8801dbe055151fd9daa55786cdae7e46d22ee21aa7617e915" />
+    <WycheproofVector Include="wycheproof_ecdh_secp384r1_pem.json" Upstream="ecdh_secp384r1_pem_test.json" Sha256="821ae2254fcc0a176560ed8ba21fa1a9d4d1bf293f7af148229b50c85d987ef3" />
+    <WycheproofVector Include="wycheproof_ecdh_secp521r1_pem.json" Upstream="ecdh_secp521r1_pem_test.json" Sha256="9d061467d55d95171fbb2cff74a7f42208d2c6322ad641ee367bc327c6d96bf7" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp256k1_sha256_bitcoin.json" Upstream="ecdsa_secp256k1_sha256_bitcoin_test.json" Sha256="d3729ce83ff9740c45e74921009a4061eff6c09185b8dd1225ccd06ac57048a4" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp256k1_sha256_p1363.json" Upstream="ecdsa_secp256k1_sha256_p1363_test.json" Sha256="7a339efc7134fb2495cd32afdbd692e0f86427d3c24e9073f6a7d858bb8788d2" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp256k1_sha256.json" Upstream="ecdsa_secp256k1_sha256_test.json" Sha256="43db761c0a2eae71fb0755d355d5130e28ce64a5b07846cf27e7072082597a81" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp256r1_sha256_p1363.json" Upstream="ecdsa_secp256r1_sha256_p1363_test.json" Sha256="c60de693930e386c3a5472d08081623ef8504decc54b38ac01ec6b2a2575c986" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp256r1_sha256.json" Upstream="ecdsa_secp256r1_sha256_test.json" Sha256="182db4f3e230f6f9fa9f800d2a614dede30284b8e8438bbfe1171905402e9332" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp384r1_sha384_p1363.json" Upstream="ecdsa_secp384r1_sha384_p1363_test.json" Sha256="e27344bf6daae75fa19663620883809f91c79fc4b4420eff9eae8036b34476be" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp384r1_sha384.json" Upstream="ecdsa_secp384r1_sha384_test.json" Sha256="8a5b3ae1760975143414811f13588c24d951d9d8c904195087ba327591dfe9cc" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp521r1_sha512_p1363.json" Upstream="ecdsa_secp521r1_sha512_p1363_test.json" Sha256="d294cbe0485dff0a2c53f6b363103ddb81c444e7e5ee44df56549ea92b873840" />
+    <WycheproofVector Include="wycheproof_ecdsa_secp521r1_sha512.json" Upstream="ecdsa_secp521r1_sha512_test.json" Sha256="0fa3bb09a2319242253028b53d555fb8ec2081d891271321205cdaeabb3eef3e" />
+    <WycheproofVector Include="wycheproof_hkdf_sha256.json" Upstream="hkdf_sha256_test.json" Sha256="bb2b462a38b251cb52a2aede706d6d4b62b26864f4e80c95497507ddb07c5f1e" />
+    <WycheproofVector Include="wycheproof_hkdf_sha384.json" Upstream="hkdf_sha384_test.json" Sha256="69ff6ea3657bb9c1b8cdffbbb4e7832353d08fd15c0d9997b03f7a6b180e3678" />
+    <WycheproofVector Include="wycheproof_hkdf_sha512.json" Upstream="hkdf_sha512_test.json" Sha256="bb9a21f4e86041caf5d7792b030349f8ff289087f195b2fbc0fc0afc39deca6f" />
+    <WycheproofVector Include="wycheproof_hmac_sha384.json" Upstream="hmac_sha384_test.json" Sha256="28b9776e979dd755d852ca471043ea6cedce8b15f7a28abdf6ea9efd982b43c0" />
+    <WycheproofVector Include="wycheproof_hmac_sha3_256.json" Upstream="hmac_sha3_256_test.json" Sha256="8f1bad7c725c0f6325ea975ddd661f51663862823cd07084b230efe0f6a0ed6b" />
+    <WycheproofVector Include="wycheproof_hmac_sha3_384.json" Upstream="hmac_sha3_384_test.json" Sha256="66423781ae4aa991b8b457b7736659604fffd46688001ca749f444da18f06728" />
+    <WycheproofVector Include="wycheproof_hmac_sha3_512.json" Upstream="hmac_sha3_512_test.json" Sha256="60cd4c3be286a9c6ce49d93ce6901762e3cd0ebbfc4f08ccfd5f2b595c641860" />
+    <WycheproofVector Include="wycheproof_hmac_sha512.json" Upstream="hmac_sha512_test.json" Sha256="b6c90477bdb4a6fc8ee3d1f7b2c0b69a8dfffab34718abaa6cabd71cc2ba1207" />
+    <WycheproofVector Include="wycheproof_mldsa_44_sign.json" Upstream="mldsa_44_sign_seed_test.json" Sha256="cc12df1c6c7dd5591195151ed2ae98708bf5de2df24bb06dc00b031f7c60b8cd" />
+    <WycheproofVector Include="wycheproof_mldsa_44_verify.json" Upstream="mldsa_44_verify_test.json" Sha256="f70759c95146ff3057ae9708438f6e8d25ba822e3af11d2e87bb20d9a9c39d0e" />
+    <WycheproofVector Include="wycheproof_mldsa_87_sign.json" Upstream="mldsa_87_sign_seed_test.json" Sha256="6e801c2916fee64e71cd845928513726cdbfe688ef41be4544e472e4d8742c8e" />
+    <WycheproofVector Include="wycheproof_mldsa_87_verify.json" Upstream="mldsa_87_verify_test.json" Sha256="54adffe10f6dad7941ffd97f77ad4e5c85cb3a54d44cf5ce1c95cb1757b9ba14" />
+    <WycheproofVector Include="wycheproof_mlkem_512_decaps.json" Upstream="mlkem_512_semi_expanded_decaps_test.json" Sha256="bb90c7997dc3695e52882608b7c79675a012c031dd50dc08e76c4775a762ad14" />
+    <WycheproofVector Include="wycheproof_mlkem_768_decaps.json" Upstream="mlkem_768_semi_expanded_decaps_test.json" Sha256="e4438ab7d4dd7b6ace7165e45aeed4403082f981f86300c8369f69d3d071060a" />
+    <WycheproofVector Include="wycheproof_xchacha20_poly1305.json" Upstream="xchacha20_poly1305_test.json" Sha256="a79de072571b90eb40c3a63ce0c7f75dcb4b62323c8870228e1f61dcc61d63a9" />
   </ItemGroup>
 
   <Target Name="FetchWycheproofVectors" BeforeTargets="AssignTargetPaths">

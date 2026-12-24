@@ -2,8 +2,8 @@
   <!--
     NIST known-answer vectors are downloaded, not committed (like the Wycheproof vectors in
     cas-dotnet-sdk-tests.csproj, and matching cas-typescript-sdk's scripts/fetch-nist.mjs).
-    The CAVP files the tests read come to about 18 MB and the ACVP JSON to about 81 MB,
-    almost all of it SLH-DSA, so they can't sensibly live in git.
+    The CAVP files the tests read come to about 25 MB and the ACVP JSON to about 110 MB,
+    most of it SLH-DSA, so they can't sensibly live in git.
 
     - CAVP: the static zips on csrc.nist.gov, each pinned by its SHA-256 (NistCavpArchive).
       The members the tests read (NistCavpFile) are extracted next to the zip; their digests
@@ -57,6 +57,18 @@
     <NistCavpFile Include="SHA3_512ShortMsg.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_512ShortMsg.rsp" />
     <NistCavpFile Include="SHA3_512LongMsg.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_512LongMsg.rsp" />
     <NistCavpFile Include="SHA3_512Monte.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_512Monte.rsp" />
+    <NistCavpFile Include="SHA224ShortMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA224ShortMsg.rsp" />
+    <NistCavpFile Include="SHA224LongMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA224LongMsg.rsp" />
+    <NistCavpFile Include="SHA384ShortMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA384ShortMsg.rsp" />
+    <NistCavpFile Include="SHA384LongMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA384LongMsg.rsp" />
+    <NistCavpFile Include="SHA512_224ShortMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA512_224ShortMsg.rsp" />
+    <NistCavpFile Include="SHA512_224LongMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA512_224LongMsg.rsp" />
+    <NistCavpFile Include="SHA512_256ShortMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA512_256ShortMsg.rsp" />
+    <NistCavpFile Include="SHA512_256LongMsg.rsp" Archive="shabytetestvectors.zip" Member="shabytetestvectors/SHA512_256LongMsg.rsp" />
+    <NistCavpFile Include="SHA3_224ShortMsg.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_224ShortMsg.rsp" />
+    <NistCavpFile Include="SHA3_224LongMsg.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_224LongMsg.rsp" />
+    <NistCavpFile Include="SHA3_384ShortMsg.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_384ShortMsg.rsp" />
+    <NistCavpFile Include="SHA3_384LongMsg.rsp" Archive="sha-3bytetestvectors.zip" Member="SHA3_384LongMsg.rsp" />
     <NistCavpFile Include="gcmDecrypt128.rsp" Archive="gcmtestvectors.zip" Member="gcmDecrypt128.rsp" />
     <NistCavpFile Include="gcmDecrypt256.rsp" Archive="gcmtestvectors.zip" Member="gcmDecrypt256.rsp" />
     <NistCavpFile Include="gcmEncryptExtIV128.rsp" Archive="gcmtestvectors.zip" Member="gcmEncryptExtIV128.rsp" />
@@ -76,6 +88,18 @@
     <NistAcvpFile Include="EDDSA-KeyGen-1.0" BlobSha="06befe7a32b8cd2cc854d37e80e2692d90e0c2c5" />
     <NistAcvpFile Include="EDDSA-SigGen-1.0" BlobSha="dff2df4d6634e32fb4519ad01ebd9c060b5ddca2" />
     <NistAcvpFile Include="EDDSA-SigVer-1.0" BlobSha="f68f86e0f65c7fbfa92de795a616ebf9135eec4a" />
+    <NistAcvpFile Include="ACVP-AES-KW-1.0" BlobSha="0fc888b73c0a030929878563405d515c787e0709" />
+    <NistAcvpFile Include="ACVP-AES-KWP-1.0" BlobSha="2a2f4e764a77f900fd090262a7897f0cac9ab3e7" />
+    <NistAcvpFile Include="Ascon-CXOF128-SP800-232" BlobSha="b8729f2c0a8227f86d26d3772df49452e1ef324f" />
+    <NistAcvpFile Include="Ascon-Hash256-SP800-232" BlobSha="d33a953448f82acab8031d51504d052470f9415d" />
+    <NistAcvpFile Include="Ascon-XOF128-SP800-232" BlobSha="b4e4e089221bcfda4421b5cae9af3a9913a61aaf" />
+    <NistAcvpFile Include="CMAC-AES-1.0" BlobSha="2d96a7825934d20c82773c65f86f63bae5cfb4fc" />
+    <NistAcvpFile Include="DetECDSA-SigGen-FIPS186-5" BlobSha="c6b384ed4168737c7e874687f458c0843311f596" />
+    <NistAcvpFile Include="SHAKE-128-FIPS202" BlobSha="03922f2868fde6eaa1787ee83b868b1d3b573c95" />
+    <NistAcvpFile Include="SHAKE-256-FIPS202" BlobSha="ac5c044f267dd7bdf2cfded5e6e79147cacf1866" />
+    <NistAcvpFile Include="cSHAKE-128-1.0" BlobSha="7a36114fc3d69024e6a5c532934b86768dd915e5" />
+    <NistAcvpFile Include="cSHAKE-256-1.0" BlobSha="539239f2049f061d6f7622bdd39d9a18c05c7c7e" />
+    <NistAcvpFile Include="kdf-components-ansix9.63-1.0" BlobSha="ee07ccf6d4e49b79ec376460da141d5e5201b910" />
   </ItemGroup>
 
   <UsingTask TaskName="DownloadNistVectors" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
