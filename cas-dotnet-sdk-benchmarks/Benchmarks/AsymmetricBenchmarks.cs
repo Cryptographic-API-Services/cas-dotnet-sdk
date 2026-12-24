@@ -129,4 +129,54 @@ namespace CasDotnetSdkBenchmarks.Benchmarks
         [Benchmark]
         public byte[] Decrypt() => _hpke.Decrypt(_encrypted.Ciphertext, _keyPair.PrivateKey, _encrypted.EncappedKey, _encrypted.Tag, _keyPair.InfoStr);
     }
+
+    [BenchmarkCategory(Categories.Asymmetric)]
+    public class EcdsaBenchmarks
+    {
+        private readonly ECDSAWrapper _ecdsa = new ECDSAWrapper();
+        private readonly byte[] _message = Payloads.RandomBytes(Payloads.OneKiB);
+        private EllipticCurveKeyPair _keyPair = new EllipticCurveKeyPair();
+        private byte[] _signature = Array.Empty<byte>();
+
+        [ParamsAllValues]
+        public EllipticCurve Curve { get; set; }
+
+        [GlobalSetup]
+        public void Setup()
+        {
+            _keyPair = _ecdsa.GenerateKeyPair(Curve);
+            _signature = _ecdsa.Sign(Curve, _keyPair.PrivateKey, _message);
+        }
+
+        [Benchmark]
+        [BenchmarkCategory(Categories.KeyGeneration)]
+        public EllipticCurveKeyPair GenerateKeyPair() => _ecdsa.GenerateKeyPair(Curve);
+
+        [Benchmark]
+        public byte[] Sign() => _ecdsa.Sign(Curve, _keyPair.PrivateKey, _message);
+
+        [Benchmark]
+        public bool Verify() => _ecdsa.Verify(Curve, _keyPair.PublicKey, _message, _signature);
+    }
+
+    [BenchmarkCategory(Categories.Asymmetric)]
+    public class EcdhBenchmarks
+    {
+        private readonly ECDHWrapper _ecdh = new ECDHWrapper();
+        private EllipticCurveKeyPair _alice = new EllipticCurveKeyPair();
+        private EllipticCurveKeyPair _bob = new EllipticCurveKeyPair();
+
+        [ParamsAllValues]
+        public EllipticCurve Curve { get; set; }
+
+        [GlobalSetup]
+        public void Setup()
+        {
+            _alice = _ecdh.GenerateKeyPair(Curve);
+            _bob = _ecdh.GenerateKeyPair(Curve);
+        }
+
+        [Benchmark]
+        public byte[] SharedSecret() => _ecdh.GenerateSharedSecret(Curve, _alice.PrivateKey, _bob.PublicKey);
+    }
 }

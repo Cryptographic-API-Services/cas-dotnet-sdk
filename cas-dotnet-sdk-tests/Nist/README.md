@@ -2,8 +2,8 @@
 
 The NIST known-answer vectors are **downloaded, not committed**, like the Project
 Wycheproof vectors (see `../PQC/Data/README.md`), and matching cas-typescript-sdk's
-`scripts/fetch-nist.mjs`. The files the tests read come to about 18 MB of CAVP
-`.rsp` files and 81 MB of ACVP JSON, almost all of it SLH-DSA.
+`scripts/fetch-nist.mjs`. The files the tests read come to about 25 MB of CAVP
+`.rsp` files and 110 MB of ACVP JSON, almost all of it SLH-DSA.
 
 `../build/NistVectors.targets` (imported by the test `.csproj`) runs the
 `DownloadNistVectors` task (`../build/DownloadNistVectors.cs`) before every
@@ -69,6 +69,21 @@ Wycheproof vectors (see `../PQC/Data/README.md`), and matching cas-typescript-sd
 | `EDDSA-KeyGen-1.0` | `NistEd25519Tests` | 3 | 3 |
 | `EDDSA-SigGen-1.0` | `NistEd25519Tests` | 42 | 126 |
 | `EDDSA-SigVer-1.0` | `NistEd25519Tests` | 5 | 15 |
+| `SHA{224,384,512_224,512_256}{Short,Long}Msg.rsp` | `SHA/HashWidthTests` | 65 / 64, then 129 / 128 each | 0 |
+| `SHA3_{224,384}{Short,Long}Msg.rsp` | `SHA/HashWidthTests` | 145 / 100 / 105 / 100 | 0 |
+| `HMAC.rsp` (SHA-384 / SHA-512) | `MacWrapperTests` | 300 / 375 | 1275 / 1200 |
+| `CMAC-AES-1.0` | `MacWrapperTests` | 504 | 252 |
+| `kdf-components-ansix9.63-1.0` | `KDF/KdfWrapperTests` | 240 | 720 |
+| `ACVP-AES-KW-1.0`, `ACVP-AES-KWP-1.0` | `AesKeyWrapWrapperTests` | 2400 each | 4800 each |
+| `SHAKE-{128,256}-FIPS202` | `XofWrapperTests` | 269 / 237 | 0 |
+| `cSHAKE-{128,256}-1.0` | `XofWrapperTests` | 13 / 15 | 88 / 86 |
+| `Ascon-{Hash256,XOF128,CXOF128}-SP800-232` | `SHA/HashWidthTests`, `XofWrapperTests` | 12 / 13 / 2 | 48 / 47 / 58 |
+| `DetECDSA-SigGen-FIPS186-5` | `EllipticCurveTests` | 33 | 2607 |
+| `ML-KEM-encapDecap-FIPS203` (every set) | `PqcParameterSetTests` | 90 | 75 |
+| `ML-DSA-keyGen-FIPS204` (every set) | `PqcParameterSetTests` | 75 | 0 |
+| `ML-DSA-sigVer-FIPS204` (every set, contexts) | `PqcParameterSetTests` | 45 | 135 |
+| `SLH-DSA-sigGen-FIPS205` (every set, contexts) | `PqcParameterSetTests` | 84 | 540 |
+| `SLH-DSA-sigVer-FIPS205` (every set, contexts) | `PqcParameterSetTests` | 168 | 336 |
 
 `SigGen15_186-3.txt` is NIST's copy of `SigGen15_186-3.rsp` with the private
 exponent `d` added for testing; the `.rsp` alone can't drive `RSAWrapper.Sign`.
@@ -77,19 +92,24 @@ exponent `d` added for testing; the `.rsp` alone can't drive `RSAWrapper.Sign`.
 
 Only what the SDK doesn't implement or its public API can't express is skipped:
 
-- **Other algorithms and parameter sets:** SHA-1/224/384 HMAC sizes; RSA with
-  hashes other than SHA-256 or moduli under 2048 bits (cas-lib rejects them);
-  ML-KEM-512/768; ML-DSA-44/87; SLH-DSA sets other than SHAKE-128f; Ed448.
+- **Other algorithms and parameter sets:** HMAC with SHA-1/224; AES-192; X9.63 with
+  hashes other than SHA-256/512; ECDSA on other curves, or with a hash other than
+  the curve's own; RSA with hashes other than SHA-256 or moduli under 2048 bits
+  (cas-lib rejects them); Ed448. The older tests of each wrapper's default
+  parameter set skip the other sets, which `PqcParameterSetTests` runs.
+- **Messages and customization strings that aren't whole bytes** (cSHAKE, Ascon),
+  and the cSHAKE Monte Carlo case. An output that isn't whole bytes is compared
+  bit by bit.
+- **AES-KW/KWP "inverse" groups**, which wrap with the AES inverse cipher.
+- **ECDSA SP 800-106 groups**, which randomize the message before hashing it.
 - **AES-GCM with non-96-bit IVs or non-128-bit tags** — the API takes a 96-bit
   nonce and appends a 128-bit tag (AES-192 has no file here). The 3-argument
   `Aes*Encrypt` test also skips vectors with AAD and `FAIL` vectors.
 - **RSA-PSS with a salt other than 32 bytes** — the SDK verifies PS256 with a
   32-byte salt. PSS signing has a random salt, so `SigGenPSS` has no known answer.
-- **Context strings, pre-hash, and the internal interfaces** (ML-DSA, SLH-DSA,
-  EdDSA) — the SDK signs and verifies the external, pure interface with an empty
-  context, deterministically. Non-deterministic SLH-DSA sigGen needs a caller
-  `addrnd`. NIST's sample sets have only one SLH-DSA-SHAKE-128f sigGen and one
-  sigVer case, and one ML-DSA-65 sigVer case, with an empty context.
+- **Pre-hash and the internal interfaces** (ML-DSA, SLH-DSA, EdDSA), and context
+  strings for EdDSA — the SDK signs and verifies the external, pure interface,
+  deterministically. Non-deterministic SLH-DSA sigGen needs a caller `addrnd`.
 - **ML-DSA sigGen** — not used: it gives the expanded signing key, and the API
   takes the 32-byte seed. keyGen is checked by signing with NIST's seed and
   verifying under NIST's public key.
@@ -104,7 +124,9 @@ Only what the SDK doesn't implement or its public API can't express is skipped:
 ### No NIST validation program
 
 AES-GCM-SIV, ChaCha20-Poly1305 (RFC vectors in their wrapper tests), X25519
-(Wycheproof), HPKE, BLAKE2, the password hashers and zstd.
+(Wycheproof), HPKE, BLAKE2, the password hashers and zstd. TurboSHAKE and
+KangarooTwelve (RFC 9861), XAES-256-GCM (C2SP), AES-OCB3 (RFC 7253), yescrypt and
+X-Wing use their reference vectors, inline in their tests.
 `Aes*KeyFromX25519SharedSecret` is HKDF-SHA256 with fixed labels and both public
 keys in `info`, which NIST's KDA-HKDF vectors can't express.
 

@@ -4,18 +4,25 @@
 
 | Class | What it measures |
 | --- | --- |
-| `HasherBenchmarks` | SHA3-256/512, SHA-256/512, BLAKE2s-256, BLAKE2b-512 over 1 KiB and 1 MiB |
-| `HmacBenchmarks` | HMAC-SHA256 sign and verify over 1 KiB and 1 MiB |
+| `HasherBenchmarks` | SHA-2 and SHA-3 (every width), Ascon-Hash256, BLAKE2s-256, BLAKE2b-512 over 1 KiB and 1 MiB |
+| `XofBenchmarks` | SHAKE, cSHAKE, TurboSHAKE, KT128/256, Ascon-XOF128/CXOF128 over 1 KiB and 1 MiB |
+| `KdfBenchmarks` | HKDF, X9.63 KDF and random bytes (32-byte outputs) |
+| `HmacBenchmarks` | HMAC-SHA256 sign and verify, HMAC with SHA-384/512 and SHA-3 and AES-256-CMAC sign, over 1 KiB and 1 MiB |
 | `SymmetricBenchmarks` | AES-128/256-GCM, AES-256-GCM-SIV, ChaCha20-Poly1305, Ascon-128 seal and open over 1 KiB and 1 MiB |
+| `AeadModeBenchmarks` | Every `AeadMode` seal and open (1 KiB) |
+| `AeadStreamBenchmarks` | Streaming encryption and decryption of 1 MiB in 64 KiB chunks |
+| `AesKeyWrapBenchmarks` | AES-256-KW and AES-256-KWP wrap and unwrap (32-byte key) |
 | `RsaBenchmarks` | RSA PKCS#1 v1.5 and PSS sign and verify, 2048- and 4096-bit keys |
 | `RsaKeyGenerationBenchmarks` | RSA-2048 key generation |
 | `Ed25519Benchmarks` | Ed25519 key generation, sign, verify |
 | `X25519Benchmarks` | X25519 key generation and shared secret |
+| `EcdsaBenchmarks`, `EcdhBenchmarks` | ECDSA key generation, sign, verify and ECDH shared secret on every curve |
 | `HpkeBenchmarks` | HPKE key generation, encrypt, decrypt (1 KiB) |
-| `MLKEMBenchmarks` | ML-KEM-1024 key generation, encapsulate, decapsulate |
-| `MLDSABenchmarks` | ML-DSA-65 key generation, sign, verify |
-| `SLHDSABenchmarks` | SLH-DSA-SHAKE-128f key generation, sign, verify |
-| `PasswordHasherBenchmarks` | Argon2, BCrypt and SCrypt hash and verify at the default cost, Argon2 key derivation |
+| `MLKEMBenchmarks` | ML-KEM-512/768/1024 key generation, encapsulate, decapsulate |
+| `XWingBenchmarks` | X-Wing key generation, encapsulate, decapsulate |
+| `MLDSABenchmarks` | ML-DSA-44/65/87 key generation, sign, verify |
+| `SLHDSABenchmarks` | SLH-DSA key generation, sign, verify for four of the twelve parameter sets |
+| `PasswordHasherBenchmarks` | Argon2, BCrypt, SCrypt and yescrypt hash and verify at the default cost, Argon2 and PBKDF2 key derivation |
 | `ZstdBenchmarks` | Zstd compress and decompress 1 MiB at levels 1, 3 and 19 |
 
 Inputs are deterministic (seeded), so every run hashes and encrypts the same bytes. The memory diagnoser is on, so the `Allocated` column shows managed allocations per call.

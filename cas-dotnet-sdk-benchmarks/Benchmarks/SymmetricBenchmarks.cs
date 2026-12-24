@@ -1,6 +1,7 @@
 using BenchmarkDotNet.Attributes;
 using CasDotnetSdk.Sponges;
 using CasDotnetSdk.Symmetric;
+using CasDotnetSdk.Symmetric.Types;
 
 namespace CasDotnetSdkBenchmarks.Benchmarks
 {
@@ -79,5 +80,104 @@ namespace CasDotnetSdkBenchmarks.Benchmarks
 
         [Benchmark]
         public byte[] Ascon128Open() => _ascon.Ascon128Open(_asconKey, _asconSealed);
+    }
+
+    /// <summary>The modes of <see cref="AeadWrapper"/> over 1 KiB.</summary>
+    [BenchmarkCategory(Categories.Symmetric)]
+    public class AeadModeBenchmarks
+    {
+        private readonly AeadWrapper _aead = new AeadWrapper();
+        private readonly byte[] _plaintext = Payloads.RandomBytes(Payloads.OneKiB);
+        private byte[] _key = Array.Empty<byte>();
+        private byte[] _sealed = Array.Empty<byte>();
+
+        [ParamsAllValues]
+        public AeadMode Mode { get; set; }
+
+        [GlobalSetup]
+        public void Setup()
+        {
+            _key = _aead.GenerateKey(Mode);
+            _sealed = _aead.Seal(Mode, _key, _plaintext);
+        }
+
+        [Benchmark]
+        public byte[] Seal() => _aead.Seal(Mode, _key, _plaintext);
+
+        [Benchmark]
+        public byte[] Open() => _aead.Open(Mode, _key, _sealed);
+    }
+
+    /// <summary>1 MiB as sixteen 64 KiB chunks.</summary>
+    [BenchmarkCategory(Categories.Symmetric)]
+    public class AeadStreamBenchmarks
+    {
+        private const int Chunks = 16;
+        private readonly byte[] _key = Payloads.RandomBytes(32, seed: 7);
+        private readonly byte[] _chunk = Payloads.RandomBytes(Payloads.OneMiB / Chunks);
+        private byte[] _header = Array.Empty<byte>();
+        private byte[][] _encrypted = Array.Empty<byte[]>();
+
+        [ParamsAllValues]
+        public AeadStreamCipher Cipher { get; set; }
+
+        [GlobalSetup]
+        public void Setup() => _encrypted = Run(out _header);
+
+        [Benchmark]
+        public byte[][] Encrypt() => Run(out _);
+
+        [Benchmark]
+        public byte[] Decrypt()
+        {
+            using var decryptor = new AeadStreamDecryptor(Cipher, _key, _header, _chunk.Length);
+            for (int i = 0; i < Chunks - 1; i++)
+            {
+                decryptor.DecryptChunk(_encrypted[i]);
+            }
+            return decryptor.Finish(_encrypted[Chunks - 1]);
+        }
+
+        private byte[][] Run(out byte[] header)
+        {
+            using var encryptor = new AeadStreamEncryptor(Cipher, _key, _chunk.Length);
+            header = encryptor.Header;
+            var encrypted = new byte[Chunks][];
+            for (int i = 0; i < Chunks - 1; i++)
+            {
+                encrypted[i] = encryptor.EncryptChunk(_chunk);
+            }
+            encrypted[Chunks - 1] = encryptor.Finish(_chunk);
+            return encrypted;
+        }
+    }
+
+    [BenchmarkCategory(Categories.Symmetric)]
+    public class AesKeyWrapBenchmarks
+    {
+        private readonly AesKeyWrapWrapper _keyWrap = new AesKeyWrapWrapper();
+        private readonly byte[] _kek = Payloads.RandomBytes(32, seed: 7);
+        private readonly byte[] _key = Payloads.RandomBytes(32);
+        private byte[] _wrapped = Array.Empty<byte>();
+        private byte[] _padded = Array.Empty<byte>();
+
+        [GlobalSetup]
+        public void Setup()
+        {
+            _wrapped = _keyWrap.Aes256Wrap(_kek, _key);
+            _padded = _keyWrap.Aes256WrapWithPadding(_kek, _key);
+        }
+
+        [Benchmark]
+        public byte[] Aes256KwWrap() => _keyWrap.Aes256Wrap(_kek, _key);
+
+        [Benchmark]
+        public byte[] Aes256KwUnwrap() => _keyWrap.Aes256Unwrap(_kek, _wrapped);
+
+        [Benchmark]
+        public byte[] Aes256KwpWrap() => _keyWrap.Aes256WrapWithPadding(_kek, _key);
+
+        [Benchmark]
+        public byte[] Aes256KwpUnwrap() => _keyWrap.Aes256UnwrapWithPadding(_kek, _padded);
     }
 }
