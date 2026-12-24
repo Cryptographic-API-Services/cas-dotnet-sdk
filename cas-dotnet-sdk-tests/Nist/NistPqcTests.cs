@@ -8,8 +8,9 @@ namespace CasDotnetSdkTests.Nist
     /// <summary>
     /// NIST ACVP post-quantum vectors beyond the ML-KEM decapsulation and ML-DSA sigVer tests in
     /// <c>MLKEMWrapperTests</c> / <c>MLDSAWrapperTests</c>: SLH-DSA (FIPS 205), the ML-KEM key
-    /// checks (FIPS 203 sections 7.2 and 7.3), and ML-DSA key generation (FIPS 204). Vectors for
-    /// other parameter sets, or that the API can't express, are skipped (counted).
+    /// checks (FIPS 203 sections 7.2 and 7.3), and ML-DSA key generation (FIPS 204), for each
+    /// wrapper's default parameter set. The other sets and context strings are in
+    /// <c>PqcParameterSetTests</c>; everything not run here is skipped (counted).
     /// </summary>
     public class NistPqcTests
     {

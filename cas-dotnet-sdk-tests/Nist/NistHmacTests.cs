@@ -5,8 +5,8 @@ namespace CasDotnetSdkTests.Nist
 {
     /// <summary>
     /// NIST CAVP HMAC known-answer vectors (<c>HMAC.rsp</c>, HMACVS). Only the <c>[L=32]</c>
-    /// (HMAC-SHA-256) sections run: the SDK exposes HMAC-SHA-256 only; the other hash sizes are
-    /// skipped. Keys both shorter and longer than the 64-byte block (hashed first) are covered.
+    /// (HMAC-SHA-256) sections run here: <c>MacWrapperTests</c> runs SHA-384 and SHA-512, and the SDK has no HMAC
+    /// with SHA-1 or SHA-224. Keys both shorter and longer than the 64-byte block (hashed first) are covered.
     /// The SDK always returns the full 32-byte tag, so a truncated <c>Tlen</c> is compared with
     /// its prefix, and only full-length tags go through <see cref="HmacWrapper.HmacVerifyBytes"/>.
     /// </summary>

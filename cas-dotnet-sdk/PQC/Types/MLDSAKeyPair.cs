@@ -3,8 +3,8 @@ using System;
 namespace CasDotnetSdk.PQC.Types
 {
     /// <summary>
-    /// An ML-DSA-65 (FIPS 204) key pair. The <see cref="SigningKey"/> is the 32-byte
-    /// private seed and the <see cref="VerificationKey"/> is the 1952-byte public key.
+    /// An ML-DSA (FIPS 204) key pair. The <see cref="SigningKey"/> is the 32-byte private seed and
+    /// the <see cref="VerificationKey"/> is the public key (1952 bytes for ML-DSA-65).
     /// </summary>
     public class MLDSAKeyPair
     {
